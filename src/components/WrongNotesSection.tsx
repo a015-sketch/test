@@ -57,7 +57,7 @@ export function WrongNotesSection({
   }, [stats]);
 
   const categoryChartData = useMemo(() => {
-    const categories: SubjectCategory[] = ['전공기초', '전공심화', '교양'];
+    const categories: SubjectCategory[] = ['전공기초', '전공심화', '교양', '교직'];
     return categories.map((cat) => {
       const matched = Object.values(stats.subjectStats).filter(
         (s) => s.category === cat
@@ -188,16 +188,16 @@ export function WrongNotesSection({
         <div className="lg:col-span-4 bg-white rounded-2xl border border-black/[0.06] p-6 sm:p-7 flex flex-col justify-between space-y-5">
           <div className="pb-3 border-b border-black/[0.06]">
             <h2 className="text-[17px] font-semibold text-[#1D1D1F]">영역별 정답률</h2>
-            <p className="text-[12px] text-[#6E6E73] mt-0.5">전공기초 · 전공심화 · 교양 비교</p>
+            <p className="text-[12px] text-[#6E6E73] mt-0.5">전공기초 · 전공심화 · 교양 · 교직 비교</p>
           </div>
 
-          <div className="grid grid-cols-3 gap-3 items-end h-40 pt-4">
+          <div className="grid grid-cols-4 gap-2 sm:gap-3 items-end h-40 pt-4">
             {categoryChartData.map((cat) => (
               <div key={cat.category} className="flex flex-col items-center h-full justify-end gap-2">
                 <span className="text-[13px] font-semibold text-[#1D1D1F] tabular-nums">
                   {cat.attempts > 0 ? `${cat.accuracy}%` : '-'}
                 </span>
-                <div className="w-10 sm:w-12 h-24 bg-[#F5F5F7] rounded-xl overflow-hidden flex items-end">
+                <div className="w-9 sm:w-11 h-24 bg-[#F5F5F7] rounded-xl overflow-hidden flex items-end">
                   <div
                     className="w-full bg-[#0071E3] rounded-t-lg transition-all duration-500"
                     style={{ height: `${cat.attempts > 0 ? Math.max(8, cat.accuracy) : 0}%` }}

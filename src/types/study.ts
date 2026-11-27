@@ -1,6 +1,6 @@
 export type NavTab = 'home' | 'notes' | 'quiz' | 'wrong-notes';
 
-export type SubjectCategory = '전공기초' | '전공심화' | '교양';
+export type SubjectCategory = '전공기초' | '전공심화' | '교양' | '교직';
 
 export interface LectureNote {
   id: string;

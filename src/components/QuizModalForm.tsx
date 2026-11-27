@@ -8,7 +8,7 @@ interface QuizModalFormProps {
   onAddQuiz: (quiz: Omit<QuizQuestion, 'id' | 'createdAt'>) => void;
 }
 
-const CATEGORIES: SubjectCategory[] = ['전공기초', '전공심화', '교양'];
+const CATEGORIES: SubjectCategory[] = ['전공기초', '전공심화', '교양', '교직'];
 
 export function QuizModalForm({ isOpen, onClose, onAddQuiz }: QuizModalFormProps) {
   const [category, setCategory] = useState<SubjectCategory>('전공기초');

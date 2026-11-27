@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react';
+import { AiSummaryModal } from './components/AiSummaryModal';
 import { DashboardHome } from './components/DashboardHome';
 import { Navbar } from './components/Navbar';
 import { NoteEditorModal } from './components/NoteEditorModal';
@@ -35,6 +36,7 @@ export default function App() {
     () => loadNotes()[0]?.id ?? null
   );
   const [isNoteModalOpen, setIsNoteModalOpen] = useState(false);
+  const [isAiSummaryOpen, setIsAiSummaryOpen] = useState(false);
   const [editingNote, setEditingNote] = useState<LectureNote | null>(null);
 
   const handleOpenCreateNote = () => {
@@ -97,6 +99,7 @@ export default function App() {
       setSelectedNoteId(targetId);
     }
     setIsNoteModalOpen(false);
+    setIsAiSummaryOpen(false);
     setActiveTab('notes');
   };
 
@@ -190,6 +193,7 @@ export default function App() {
             onNavigate={setActiveTab}
             onOpenNote={handleOpenNoteFromHome}
             onCreateNote={handleOpenCreateNote}
+            onOpenAiSummary={() => setIsAiSummaryOpen(true)}
           />
         )}
 
@@ -199,6 +203,7 @@ export default function App() {
             selectedNoteId={selectedNoteId}
             onSelectNote={setSelectedNoteId}
             onOpenCreate={handleOpenCreateNote}
+            onOpenAiSummary={() => setIsAiSummaryOpen(true)}
             onOpenEdit={handleOpenEditNote}
             onDeleteNote={handleDeleteNote}
             onImportNotes={handleImportNotes}
@@ -238,6 +243,12 @@ export default function App() {
         initialNote={editingNote}
         onClose={() => setIsNoteModalOpen(false)}
         onSave={handleSaveNote}
+      />
+
+      <AiSummaryModal
+        isOpen={isAiSummaryOpen}
+        onClose={() => setIsAiSummaryOpen(false)}
+        onSaveAsNote={handleSaveNote}
       />
     </div>
   );

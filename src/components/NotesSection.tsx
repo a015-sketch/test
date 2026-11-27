@@ -5,6 +5,7 @@ import {
   Edit3,
   Eye,
   EyeOff,
+  FileText,
   Plus,
   RotateCcw,
   Search,
@@ -21,6 +22,7 @@ interface NotesSectionProps {
   selectedNoteId: string | null;
   onSelectNote: (id: string | null) => void;
   onOpenCreate: () => void;
+  onOpenAiSummary: () => void;
   onOpenEdit: (note: LectureNote) => void;
   onDeleteNote: (id: string) => void;
   onImportNotes: (imported: LectureNote[]) => void;
@@ -31,6 +33,7 @@ const CATEGORY_FILTERS: ('전체' | SubjectCategory)[] = [
   '전공기초',
   '전공심화',
   '교양',
+  '교직',
 ];
 
 export function NotesSection({
@@ -38,6 +41,7 @@ export function NotesSection({
   selectedNoteId,
   onSelectNote,
   onOpenCreate,
+  onOpenAiSummary,
   onOpenEdit,
   onDeleteNote,
   onImportNotes,
@@ -186,6 +190,15 @@ export function NotesSection({
           >
             <Download className="w-3.5 h-3.5" aria-hidden="true" />
             JSON 내보내기
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenAiSummary}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-[13px] font-medium text-[#0071E3] bg-white hover:bg-[#FAFAFC] border border-[#0071E3]/25 rounded-xl transition-colors whitespace-nowrap shrink-0"
+          >
+            <FileText className="w-3.5 h-3.5" aria-hidden="true" />
+            AI 요약 · 녹음 정리
           </button>
 
           <button

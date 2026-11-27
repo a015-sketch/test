@@ -25,7 +25,7 @@ interface QuizSectionProps {
 
 type QuizPhase = 'setup' | 'running' | 'completed';
 
-const CATEGORIES: ('전체' | SubjectCategory)[] = ['전체', '전공기초', '전공심화', '교양'];
+const CATEGORIES: ('전체' | SubjectCategory)[] = ['전체', '전공기초', '전공심화', '교양', '교직'];
 const TIMER_OPTIONS = [15, 30, 45];
 
 export function QuizSection({

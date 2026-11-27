@@ -17,7 +17,7 @@ interface NoteEditorModalProps {
   }) => void;
 }
 
-const CATEGORIES: SubjectCategory[] = ['전공기초', '전공심화', '교양'];
+const CATEGORIES: SubjectCategory[] = ['전공기초', '전공심화', '교양', '교직'];
 
 export function NoteEditorModal({
   isOpen,

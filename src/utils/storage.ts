@@ -3,6 +3,7 @@ import { LectureNote, QuizQuestion, QuizStats, SubjectCategory, WrongAnswerItem 
 
 const KEYS = {
   INITIALIZED: 'schola_initialized_v1',
+  TEACHING_SEED: 'schola_seed_teaching_v1',
   NOTES: 'schola_notes_v1',
   QUIZZES: 'schola_quizzes_v1',
   WRONG_NOTES: 'schola_wrong_notes_v1',
@@ -27,6 +28,28 @@ export function initializeStorageIfNeeded(): void {
     localStorage.setItem(KEYS.WRONG_NOTES, JSON.stringify(SEED_WRONG_NOTES));
     localStorage.setItem(KEYS.STATS, JSON.stringify(SEED_STATS));
     localStorage.setItem(KEYS.INITIALIZED, 'true');
+    localStorage.setItem(KEYS.TEACHING_SEED, 'true');
+    return;
+  }
+
+  if (!localStorage.getItem(KEYS.TEACHING_SEED)) {
+    const existingNotes = safeParse<LectureNote[]>(localStorage.getItem(KEYS.NOTES), []);
+    const teachingNotes = SEED_NOTES.filter(
+      (seed) => seed.category === '교직' && !existingNotes.some((n) => n.id === seed.id)
+    );
+    if (teachingNotes.length > 0) {
+      localStorage.setItem(KEYS.NOTES, JSON.stringify([...teachingNotes, ...existingNotes]));
+    }
+
+    const existingQuizzes = safeParse<QuizQuestion[]>(localStorage.getItem(KEYS.QUIZZES), []);
+    const teachingQuizzes = SEED_QUIZZES.filter(
+      (seed) => seed.category === '교직' && !existingQuizzes.some((q) => q.id === seed.id)
+    );
+    if (teachingQuizzes.length > 0) {
+      localStorage.setItem(KEYS.QUIZZES, JSON.stringify([...teachingQuizzes, ...existingQuizzes]));
+    }
+
+    localStorage.setItem(KEYS.TEACHING_SEED, 'true');
   }
 }
 
@@ -136,7 +159,7 @@ export function recordQuizAttempt(
   return { stats: nextStats, wrongNotes };
 }
 
-const VALID_CATEGORIES: SubjectCategory[] = ['전공기초', '전공심화', '교양'];
+const VALID_CATEGORIES: SubjectCategory[] = ['전공기초', '전공심화', '교양', '교직'];
 
 export function validateImportedNotes(raw: unknown): LectureNote[] | null {
   if (!Array.isArray(raw)) return null;

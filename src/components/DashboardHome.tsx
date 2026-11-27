@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, CheckCircle2, RotateCcw } from 'lucide-react';
+import { ArrowRight, BookOpen, CheckCircle2, FileText, RotateCcw } from 'lucide-react';
 import { LectureNote, NavTab, QuizStats, WrongAnswerItem } from '../types/study';
 
 interface DashboardHomeProps {
@@ -8,6 +8,7 @@ interface DashboardHomeProps {
   onNavigate: (tab: NavTab) => void;
   onOpenNote: (noteId: string) => void;
   onCreateNote: () => void;
+  onOpenAiSummary: () => void;
 }
 
 export function DashboardHome({
@@ -17,6 +18,7 @@ export function DashboardHome({
   onNavigate,
   onOpenNote,
   onCreateNote,
+  onOpenAiSummary,
 }: DashboardHomeProps) {
   const accuracy =
     stats.totalSolved > 0
@@ -58,6 +60,14 @@ export function DashboardHome({
             >
               개념 퀴즈 시작하기
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={onOpenAiSummary}
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-[14px] font-medium text-[#0071E3] bg-white hover:bg-[#FAFAFC] border border-[#0071E3]/25 rounded-xl transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
+            >
+              <FileText className="w-4 h-4" aria-hidden="true" />
+              AI 요약 · 녹음 정리
             </button>
             <button
               type="button"
