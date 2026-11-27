@@ -1,0 +1,6 @@
+{
+  "name": "Schola — 대학생 강의 노트 & 퀴즈 학습 플랫폼",
+  "description": "대학생이 강의 노트를 체계적으로 정리하고 개념 확인 퀴즈와 오답 노트를 통해 학습에 집중할 수 있는 심플한 학습 플랫폼입니다.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
